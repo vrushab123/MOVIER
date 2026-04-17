@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MOVIER 🎬 Find Your Movie!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sky: #1a1a2e;
+  --card-bg: #16213e;
+  --surface: #0f3460;
+  --gold: #f5a623;
+  --pink: #e94560;
+  --mint: #00b4d8;
+  --lime: #4caf50;
+  --purple: #9b59b6;
+  --text: #ffffff;
+  --soft: #c8d6e5;
+  --radius: 20px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--sky);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED STARS BG ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 10% 15%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 40%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 10%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 55%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 25%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 70%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 85%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 75%, #fff 0%, transparent 100%),
+    radial-gradient(2px 2px at 85% 85%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 5% 50%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  opacity:0.5;
+  pointer-events:none;
+  z-index:0;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from{opacity:0.3} to{opacity:0.7} }
+
+/* ── HEADER ── */
+header {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:2.5rem 1rem 1.5rem;
+  background:linear-gradient(180deg, rgba(15,52,96,0.9) 0%, transparent 100%);
+}
+
+.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  animation: bounceIn 0.8s cubic-bezier(0.36,0.07,0.19,0.97) both;
+}
+@keyframes bounceIn {
+  0%{transform:scale(0.3) rotate(-10deg);opacity:0}
+  60%{transform:scale(1.15) rotate(3deg)}
+  80%{transform:scale(0.95) rotate(-1deg)}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+
+.logo-icon {
+  font-size:3.2rem;
+  animation:wiggle 3s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%,100%{transform:rotate(-5deg)}
+  50%{transform:rotate(5deg)}
+}
+
+.logo-text {
+  font-family:'Fredoka One', cursive;
+  font-size:3.8rem;
+  background:linear-gradient(135deg, var(--gold) 0%, #ff6b6b 50%, var(--mint) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:2px;
+  line-height:1;
+}
+
+.tagline {
+  margin-top:0.5rem;
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--soft);
+  animation:fadeDown 1s 0.4s both;
+}
+.tagline span { color:var(--gold); }
+
+@keyframes fadeDown {
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── HOW IT WORKS STRIP ── */
+.how-strip {
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  padding:1rem 1rem 0;
+  position:relative;z-index:1;
+  animation:fadeDown 1s 0.6s both;
+}
+
+.how-step {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  background:rgba(255,255,255,0.07);
+  border:2px solid rgba(255,255,255,0.12);
+  border-radius:50px;
+  padding:0.45rem 1rem;
+  font-size:0.85rem;
+  font-weight:700;
+  color:var(--soft);
+  backdrop-filter:blur(6px);
+}
+.how-step .step-num {
+  background:var(--gold);
+  color:#1a1a2e;
+  border-radius:50%;
+  width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.78rem;font-weight:800;flex-shrink:0;
+}
+
+/* ── MAIN ── */
+main {
+  position:relative;z-index:1;
+  max-width:1200px;
+  margin:0 auto;
+  padding:1.5rem 1rem 3rem;
+}
+
+/* ── FILTER PANEL ── */
+.filter-panel {
+  background:rgba(255,255,255,0.06);
+  border:2px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  margin-bottom:1.5rem;
+  backdrop-filter:blur(12px);
+  animation:fadeUp 0.7s 0.2s both;
+}
+
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.filter-title {
+  font-family:'Fredoka One',cursive;
+  font-size:1.3rem;
+  color:var(--gold);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.4rem;
+}
+
+.filters-row {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(170px,1fr));
+  gap:1rem;
+  align-items:end;
+}
+
+.filter-group {
+  display:flex;flex-direction:column;gap:0.4rem;
+}
+
+.filter-group label {
+  font-size:0.78rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--soft);
+  display:flex;align-items:center;gap:0.3rem;
+}
+
+select {
+  background:rgba(255,255,255,0.08);
+  border:2px solid rgba(255,255,255,0.15);
+  border-radius:12px;
+  color:#fff;
+  padding:0.6rem 0.8rem;
+  font-family:'Nunito',sans-serif;
+  font-size:0.9rem;
+  font-weight:700;
+  outline:none;
+  cursor:pointer;
+  transition:border-color 0.2s, background 0.2s;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f5a623' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  padding-right:2rem;
+}
+select:hover,select:focus { border-color:var(--gold); background-color:rgba(245,166,35,0.1); }
+select option { background:#0f3460; color:#fff; }
+
+.range-wrap { display:flex;flex-direction:column;gap:0.4rem; }
+input[type=range] {
+  width:100%;accent-color:var(--gold);cursor:pointer;
+  height:6px;border-radius:3px;
+}
+.range-display {
+  font-family:'Fredoka One',cursive;
+  font-size:1.1rem;
+  color:var(--gold);
+}
+
+/* genre pills */
+.genre-pills {
+  display:flex;flex-wrap:wrap;gap:0.5rem;
+  margin-top:0.3rem;
+}
+.pill {
+  padding:0.35rem 0.9rem;
+  border-radius:50px;
+  border:2px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.06);
+  color:var(--soft);
+  font-size:0.82rem;font-weight:700;
+  cursor:pointer;transition:all 0.2s;
+  user-select:none;
+}
+.pill:hover { transform:scale(1.05); }
+.pill.active {
+  border-color:var(--gold);
+  background:rgba(245,166,35,0.2);
+  color:var(--gold);
+  transform:scale(1.05);
+}
+
+/* ── BIG BUTTON ── */
+.btn-go {
+  width:100%;
+  margin-top:1.2rem;
+  padding:1rem;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg, var(--gold) 0%, #ff6b6b 100%);
+  color:#1a1a2e;
+  font-family:'Fredoka One',cursive;
+  font-size:1.5rem;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:transform 0.2s, box-shadow 0.2s;
+  box-shadow:0 6px 24px rgba(245,166,35,0.4);
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+}
+.btn-go:hover { transform:translateY(-3px) scale(1.01); box-shadow:0 12px 36px rgba(245,166,35,0.5); }
+.btn-go:active { transform:scale(0.98); }
+.btn-go .btn-icon { font-size:1.6rem; animation:spin 2s linear infinite; }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display:none;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:0.8rem;
+  margin-bottom:1.2rem;
+  animation:fadeUp 0.5s both;
+}
+.stats-bar.show { display:grid; }
+
+.stat-card {
+  background:rgba(255,255,255,0.07);
+  border:2px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:0.9rem 1rem;
+  text-align:center;
+  transition:transform 0.2s;
+}
+.stat-card:hover { transform:translateY(-3px); }
+.stat-emoji { font-size:1.6rem; }
+.stat-val {
+  font-family:'Fredoka One',cursive;
+  font-size:1.6rem;
+  color:var(--gold);
+  line-height:1.2;
+}
+.stat-lbl { font-size:0.72rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:0.06em; }
+
+/* ── RESULTS HEADER ── */
+.results-top {
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:0.6rem;
+  margin-bottom:1rem;
+}
+.results-top.show { display:flex; }
+
+.results-title {
+  font-family:'Fredoka One',cursive;
+  font-size:1.5rem;
+  color:#fff;
+  display:flex;align-items:center;gap:0.4rem;
+}
+
+.sort-row { display:flex;gap:0.4rem;flex-wrap:wrap; }
+.sort-btn {
+  padding:0.35rem 0.85rem;
+  border-radius:50px;
+  border:2px solid rgba(255,255,255,0.15);
+  background:transparent;
+  color:var(--soft);
+  font-family:'Nunito',sans-serif;
+  font-size:0.8rem;font-weight:700;
+  cursor:pointer;transition:all 0.2s;
+}
+.sort-btn:hover,.sort-btn.active {
+  border-color:var(--mint);
+  color:var(--mint);
+  background:rgba(0,180,216,0.1);
+}
+
+/* ── CARDS GRID ── */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.2rem;
+}
+
+.movie-card {
+  background:var(--card-bg);
+  border:2px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  animation:cardPop 0.4s ease both;
+  position:relative;
+}
+@keyframes cardPop {
+  from{opacity:0;transform:scale(0.85) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.movie-card:hover {
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5);
+  border-color:var(--gold);
+}
+
+.card-poster {
+  height:140px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  position:relative;
+  overflow:hidden;
+}
+.card-poster::after {
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 50%, var(--card-bg) 100%);
+}
+
+.rank-badge {
+  position:absolute;top:10px;left:10px;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);
+  border-radius:8px;padding:0.15rem 0.5rem;
+  font-family:'Fredoka One',cursive;font-size:0.85rem;
+  color:var(--gold);z-index:1;
+}
+.score-badge {
+  position:absolute;top:10px;right:10px;
+  background:var(--gold);color:#1a1a2e;
+  border-radius:8px;padding:0.15rem 0.5rem;
+  font-family:'Fredoka One',cursive;font-size:0.9rem;
+  z-index:1;
+}
+
+.card-body { padding:0.9rem; }
+
+.card-title {
+  font-family:'Fredoka One',cursive;
+  font-size:1.05rem;
+  line-height:1.2;
+  margin-bottom:0.25rem;
+  color:#fff;
+}
+.card-meta-row {
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:0.5rem;
+}
+.genre-tag {
+  font-size:0.68rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.06em;
+  padding:0.2rem 0.55rem;border-radius:50px;
+  background:rgba(255,255,255,0.1);color:var(--soft);
+}
+.year-tag { font-size:0.75rem;font-weight:700;color:var(--soft); }
+
+.stars-row {
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:0.6rem;
+}
+.stars { font-size:1rem;letter-spacing:-1px;color:var(--gold); }
+.votes-count { font-size:0.72rem;font-weight:700;color:var(--soft); }
+
+/* match bar */
+.match-wrap { margin-top:0.3rem; }
+.match-label-row {
+  display:flex;justify-content:space-between;
+  font-size:0.68rem;font-weight:700;color:var(--soft);
+  margin-bottom:0.25rem;
+}
+.match-pct { color:var(--mint); }
+.bar-track {
+  height:6px;background:rgba(255,255,255,0.1);
+  border-radius:3px;overflow:hidden;
+}
+.bar-fill {
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg, var(--mint), var(--gold));
+  transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── EMPTY STATE ── */
+.empty {
+  display:none;
+  text-align:center;padding:4rem 1rem;
+  animation:fadeUp 0.5s both;
+}
+.empty.show { display:block; }
+.empty-emoji { font-size:5rem;margin-bottom:1rem; }
+.empty h3 { font-family:'Fredoka One',cursive;font-size:2rem;margin-bottom:0.5rem; }
+.empty p { color:var(--soft);font-size:1rem; }
+
+/* ── MODAL ── */
+.modal-bg {
+  display:none;
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;
+  padding:1rem;
+  animation:fadeBg 0.3s both;
+}
+@keyframes fadeBg{from{opacity:0}to{opacity:1}}
+.modal-bg.open { display:flex; }
+
+.modal-box {
+  background:var(--card-bg);
+  border:2px solid rgba(255,255,255,0.12);
+  border-radius:24px;
+  max-width:500px;width:100%;
+  padding:2rem;
+  position:relative;
+  animation:modalPop 0.35s cubic-bezier(0.36,0.07,0.19,0.97) both;
+  max-height:90vh;overflow-y:auto;
+}
+@keyframes modalPop {
+  from{transform:scale(0.7) rotate(-2deg);opacity:0}
+  to{transform:scale(1) rotate(0deg);opacity:1}
+}
+
+.modal-close {
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(255,255,255,0.1);border:none;
+  border-radius:50%;width:34px;height:34px;
+  color:#fff;font-size:1.1rem;cursor:pointer;
+  transition:background 0.2s, transform 0.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover { background:var(--pink);transform:rotate(90deg); }
+
+.modal-emoji { font-size:5rem;text-align:center;margin-bottom:0.5rem; }
+.modal-title {
+  font-family:'Fredoka One',cursive;
+  font-size:1.8rem;text-align:center;
+  margin-bottom:0.3rem;
+}
+.modal-genre-year {
+  text-align:center;
+  font-size:0.82rem;font-weight:700;
+  color:var(--soft);text-transform:uppercase;letter-spacing:0.08em;
+  margin-bottom:1rem;
+}
+.modal-desc {
+  font-size:0.9rem;line-height:1.65;
+  color:#b8c6d6;margin-bottom:1.2rem;
+  border-left:3px solid var(--gold);
+  padding-left:0.8rem;
+}
+.modal-stats-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;
+  margin-bottom:1rem;
+}
+.modal-stat {
+  background:rgba(255,255,255,0.06);
+  border-radius:12px;padding:0.7rem 0.9rem;
+  text-align:center;
+}
+.modal-stat-val {
+  font-family:'Fredoka One',cursive;
+  font-size:1.4rem;color:var(--gold);
+}
+.modal-stat-lbl { font-size:0.68rem;font-weight:700;color:var(--soft);text-transform:uppercase; }
+.modal-tags { display:flex;flex-wrap:wrap;gap:0.4rem; }
+.modal-tag {
+  padding:0.25rem 0.65rem;border-radius:50px;
+  border:1.5px solid rgba(255,255,255,0.15);
+  font-size:0.75rem;font-weight:700;color:var(--soft);
+}
+
+/* ── FOOTER ── */
+footer {
+  position:relative;z-index:1;
+  text-align:center;
+  padding:1.2rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  font-size:0.78rem;font-weight:700;
+  color:rgba(200,214,229,0.5);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px) {
+  .logo-text { font-size:2.8rem; }
+  .filters-row { grid-template-columns:1fr 1fr; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+  .card-poster { height:110px;font-size:3rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🎬</span>
+    <span class="logo-text">MOVIER</span>
+    <span class="logo-icon">🍿</span>
+  </div>
+  <p class="tagline">Pick what <span>you like</span> → We find the <span>BEST</span> movies for you! 🌟</p>
+</header>
+
+<div class="how-strip">
+  <div class="how-step"><span class="step-num">1</span> Choose your filters 🎯</div>
+  <div class="how-step"><span class="step-num">2</span> Hit the big button 🚀</div>
+  <div class="how-step"><span class="step-num">3</span> Pick a movie &amp; enjoy! 🎉</div>
+</div>
+
+<main>
+  <!-- FILTER PANEL -->
+  <div class="filter-panel">
+    <div class="filter-title">🎛️ What kind of movie do you want?</div>
+
+    <!-- Genre pills -->
+    <div style="margin-bottom:1rem;">
+      <label style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--soft);display:block;margin-bottom:0.5rem;">🎭 Pick a Genre</label>
+      <div class="genre-pills" id="genrePills"></div>
+    </div>
+
+    <div class="filters-row">
+      <div class="filter-group">
+        <label>⭐ At Least This Good</label>
+        <div class="range-wrap">
+          <input type="range" id="minRating" min="1" max="5" step="0.1" value="3.5"/>
+          <div class="range-display"><span id="ratingDisplay">⭐⭐⭐⭐ 3.5+</span></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>🗳️ Min. People Rated</label>
+        <select id="minVotes">
+          <option value="0">👐 Everyone</option>
+          <option value="500">500+ people</option>
+          <option value="1000" selected>1,000+ people</option>
+          <option value="5000">5,000+ people</option>
+          <option value="10000">10,000+ people</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>📅 Which Era?</label>
+        <select id="decade">
+          <option value="all">🕰️ Any Time</option>
+          <option value="2020">2020s (New!)</option>
+          <option value="2010">2010s</option>
+          <option value="2000">2000s</option>
+          <option value="1990">1990s</option>
+          <option value="1980">1980s</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-go" onclick="findMovies()">
+      <span class="btn-icon">🎯</span>
+      FIND MY MOVIES!
+      <span class="btn-icon">🚀</span>
+    </button>
+    <div style="text-align:center;margin-top:0.6rem;">
+      <button onclick="resetAll()" style="background:none;border:none;color:var(--soft);font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;text-decoration:underline;">↩ Reset everything</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-card"><div class="stat-emoji">🎞️</div><div class="stat-val" id="sCount">0</div><div class="stat-lbl">Movies Found</div></div>
+    <div class="stat-card"><div class="stat-emoji">⭐</div><div class="stat-val" id="sRating">0</div><div class="stat-lbl">Avg Rating</div></div>
+    <div class="stat-card"><div class="stat-emoji">🗳️</div><div class="stat-val" id="sVotes">0</div><div class="stat-lbl">Total Ratings</div></div>
+    <div class="stat-card"><div class="stat-emoji">🏆</div><div class="stat-val" id="sTop">0</div><div class="stat-lbl">Top Score</div></div>
+  </div>
+
+  <!-- RESULTS TOP -->
+  <div class="results-top" id="resultsTop">
+    <div class="results-title">🍿 Here are your movies!</div>
+    <div class="sort-row">
+      <button class="sort-btn active" onclick="doSort('score',this)">🏅 Score</button>
+      <button class="sort-btn" onclick="doSort('rating',this)">⭐ Rating</button>
+      <button class="sort-btn" onclick="doSort('votes',this)">🗳️ Votes</button>
+      <button class="sort-btn" onclick="doSort('year',this)">📅 Year</button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid" id="grid"></div>
+
+  <!-- EMPTY -->
+  <div class="empty" id="empty">
+    <div class="empty-emoji">😢</div>
+    <h3>No Movies Found!</h3>
+    <p>Try changing your filters — maybe pick a different genre or lower the rating!</p>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="handleModalClick(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji" id="mEmoji"></div>
+    <div class="modal-title" id="mTitle"></div>
+    <div class="modal-genre-year" id="mMeta"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-stats-grid">
+      <div class="modal-stat"><div class="modal-stat-val" id="mRating"></div><div class="modal-stat-lbl">⭐ Rating</div></div>
+      <div class="modal-stat"><div class="modal-stat-val" id="mVotes"></div><div class="modal-stat-lbl">🗳️ Votes</div></div>
+      <div class="modal-stat"><div class="modal-stat-val" id="mYear"></div><div class="modal-stat-lbl">📅 Year</div></div>
+      <div class="modal-stat"><div class="modal-stat-val" id="mScore"></div><div class="modal-stat-lbl">🏅 MOVIER Score</div></div>
+    </div>
+    <div class="modal-tags" id="mTags"></div>
+  </div>
+</div>
+
+<footer>🎬 MOVIER — Smart Movie Recommender &nbsp;|&nbsp; Bayesian Rating Engine &nbsp;|&nbsp; 75 Movies Dataset</footer>
+
+<script>
+// ── DATASET: 75 movies ──────────────────────────────────────────────────────
+const MOVIES = [
+  // ACTION
+  {id:1,title:"The Dark Knight",genre:"Action",year:2008,rating:4.9,votes:48200,emoji:"🦇",desc:"A masked hero battles a chaotic criminal clown who wants to turn Gotham City into madness. One of the greatest superhero movies ever made!",tags:["Superhero","Crime","Epic","Nolan"]},
+  {id:2,title:"Avengers: Endgame",genre:"Action",year:2019,rating:4.6,votes:55000,emoji:"⚡",desc:"Earth's mightiest heroes team up one final time to reverse the destruction caused by the powerful Thanos. The most epic superhero finale!",tags:["Marvel","Epic","Superhero","Teamwork"]},
+  {id:3,title:"Mad Max: Fury Road",genre:"Action",year:2015,rating:4.6,votes:36000,emoji:"🚗",desc:"In a wild desert future, a brave woman escapes a tyrant with the help of a mysterious wanderer. Non-stop action from start to finish!",tags:["Post-Apocalyptic","Cars","Intense"]},
+  {id:4,title:"John Wick",genre:"Action",year:2014,rating:4.5,votes:32000,emoji:"🐶",desc:"A retired super-spy goes on an unstoppable mission to get revenge for his stolen puppy. Incredible action scenes!",tags:["Revenge","Cool","Martial Arts"]},
+  {id:5,title:"Top Gun: Maverick",genre:"Action",year:2022,rating:4.65,votes:41000,emoji:"✈️",desc:"The legendary pilot Maverick is back, training a new squad for an impossible mission. Breathtaking flying scenes!",tags:["Pilots","Legacy","Thrilling"]},
+  {id:6,title:"Mission: Impossible – Fallout",genre:"Action",year:2018,rating:4.5,votes:28000,emoji:"💣",desc:"Super-spy Ethan Hunt races to stop nuclear weapons from falling into the wrong hands. Jaw-dropping stunts!",tags:["Spy","Stunts","Intense"]},
+  {id:7,title:"Black Panther",genre:"Action",year:2018,rating:4.4,votes:38000,emoji:"🐾",desc:"A young king returns home to protect his hi-tech African kingdom from a dangerous challenger. Marvel at its best!",tags:["Marvel","Africa","King","Heroic"]},
+  {id:8,title:"Spider-Man: Into the Spider-Verse",genre:"Action",year:2018,rating:4.8,votes:34000,emoji:"🕷️",desc:"A teenager discovers he's not the only Spider-Man in the universe and teams up with amazing spider-heroes from other worlds!",tags:["Animated","Spider-Man","Colorful","Fun"]},
+
+  // DRAMA
+  {id:9,title:"The Shawshank Redemption",genre:"Drama",year:1994,rating:4.95,votes:52000,emoji:"🏛️",desc:"Two friends in prison find hope, kindness, and the dream of freedom in a world that tries to take everything away. A timeless classic!",tags:["Hope","Friendship","Classic","Prison"]},
+  {id:10,title:"Parasite",genre:"Drama",year:2019,rating:4.7,votes:38000,emoji:"🏠",desc:"A clever but poor family sneaks their way into a rich household, leading to shocking and dark surprises. An Oscar-winning masterpiece!",tags:["Korean","Class","Dark","Oscar"]},
+  {id:11,title:"Whiplash",genre:"Drama",year:2014,rating:4.7,votes:28000,emoji:"🥁",desc:"A young drummer dreams of greatness but faces the scariest music teacher in the world. Incredibly tense and inspiring!",tags:["Music","Ambition","Intense","Drumming"]},
+  {id:12,title:"Oppenheimer",genre:"Drama",year:2023,rating:4.7,votes:46000,emoji:"☢️",desc:"The true story of the scientist who built the most powerful and terrifying bomb in history. A mind-blowing epic!",tags:["History","Science","Nolan","Epic"]},
+  {id:13,title:"1917",genre:"Drama",year:2019,rating:4.6,votes:31000,emoji:"🏴",desc:"Two young soldiers must run across enemy territory to deliver a message that will save 1,600 lives. Filmed like one long unbroken shot!",tags:["WWI","Brave","Immersive","War"]},
+  {id:14,title:"Moonlight",genre:"Drama",year:2016,rating:4.5,votes:22000,emoji:"🌙",desc:"A young boy grows up in a tough neighbourhood and tries to find who he really is. A beautiful, quiet, and powerful story.",tags:["Identity","Coming-of-age","Oscar","Beautiful"]},
+  {id:15,title:"Roma",genre:"Drama",year:2018,rating:4.5,votes:17000,emoji:"🏙️",desc:"A housemaid cares for a family in 1970s Mexico City while navigating her own life's hardships. Shot in gorgeous black-and-white.",tags:["Mexico","Black & White","Family","Cuarón"]},
+  {id:16,title:"Marriage Story",genre:"Drama",year:2019,rating:4.4,votes:23000,emoji:"💍",desc:"A loving couple goes through the painful process of divorce while still caring deeply for each other. Heartbreakingly real.",tags:["Love","Divorce","Emotional","Netflix"]},
+  {id:17,title:"The Revenant",genre:"Drama",year:2015,rating:4.4,votes:33000,emoji:"🐻",desc:"A fur trapper survives a brutal bear attack and crawls through the wilderness to find those who left him for dead.",tags:["Survival","Brutal","DiCaprio","Oscar"]},
+  {id:18,title:"A Beautiful Mind",genre:"Drama",year:2001,rating:4.4,votes:28000,emoji:"🧠",desc:"A genius mathematician battles mental illness while making world-changing discoveries. Based on an incredible true story!",tags:["True Story","Genius","Math","Oscar"]},
+
+  // SCI-FI
+  {id:19,title:"Inception",genre:"Sci-Fi",year:2010,rating:4.8,votes:44100,emoji:"🌀",desc:"A special thief enters people's dreams to steal their secrets — but now he must plant an idea instead. Will he make it back to reality?",tags:["Dreams","Mind-bending","Nolan","Heist"]},
+  {id:20,title:"Interstellar",genre:"Sci-Fi",year:2014,rating:4.75,votes:41000,emoji:"🌌",desc:"A dad and a team of astronauts travel through a wormhole in space to find a new home for all of humanity. Prepare to cry!",tags:["Space","Family","Emotional","Time"]},
+  {id:21,title:"The Matrix",genre:"Sci-Fi",year:1999,rating:4.7,votes:45000,emoji:"💊",desc:"A computer hacker discovers the world he lives in is a fake simulation — and he might be the one who can free everyone!",tags:["Reality","Cyberpunk","Action","Iconic"]},
+  {id:22,title:"Arrival",genre:"Sci-Fi",year:2016,rating:4.6,votes:29000,emoji:"🛸",desc:"When alien ships land on Earth, a language expert is called to talk to them. But the aliens' way of communication changes everything.",tags:["Aliens","Language","Emotional","Mind-bending"]},
+  {id:23,title:"Everything Everywhere All at Once",genre:"Sci-Fi",year:2022,rating:4.75,votes:37000,emoji:"🥢",desc:"A laundry shop owner discovers she can jump between infinite parallel universes — and must save them all while doing her taxes!",tags:["Multiverse","Wild","Heartfelt","Oscar"]},
+  {id:24,title:"Dune: Part One",genre:"Sci-Fi",year:2021,rating:4.5,votes:34000,emoji:"🏜️",desc:"A young prince is thrust into a battle for the most valuable substance in the galaxy on a giant desert planet full of sandworms!",tags:["Epic","Desert","Villeneuve","Fantasy"]},
+  {id:25,title:"Blade Runner 2049",genre:"Sci-Fi",year:2017,rating:4.5,votes:26000,emoji:"🤖",desc:"A robot-hunter uncovers a huge secret that could change the future of both humans and robots forever.",tags:["Neo-Noir","Robots","Beautiful","Future"]},
+  {id:26,title:"The Truman Show",genre:"Sci-Fi",year:1998,rating:4.65,votes:33000,emoji:"📺",desc:"A man slowly realises his whole life has been a TV show broadcast to millions — and he never knew! A brilliant and moving film.",tags:["Reality","Jim Carrey","Unique","Clever"]},
+  {id:27,title:"Her",genre:"Sci-Fi",year:2013,rating:4.45,votes:24000,emoji:"💌",desc:"A lonely man falls in love with the voice of his phone's AI assistant. Funny, sad, and surprisingly deep.",tags:["AI","Romance","Future","Quirky"]},
+
+  // COMEDY
+  {id:28,title:"The Grand Budapest Hotel",genre:"Comedy",year:2014,rating:4.5,votes:26000,emoji:"🏨",desc:"A fancy hotel concierge and his young helper get caught up in a stolen painting, a murder mystery, and a wild adventure across Europe!",tags:["Wes Anderson","Quirky","Europe","Colorful"]},
+  {id:29,title:"Knives Out",genre:"Comedy",year:2019,rating:4.55,votes:30000,emoji:"🔪",desc:"A famous mystery writer dies and a brilliant detective must figure out which greedy family member did it. Super fun whodunit!",tags:["Whodunit","Mystery","Funny","Smart"]},
+  {id:30,title:"The Big Short",genre:"Comedy",year:2015,rating:4.5,votes:29000,emoji:"📈",desc:"A group of money experts notice the US economy is about to crash — and they decide to bet on it. Based on a wild true story!",tags:["Finance","True Story","Smart","Clever"]},
+  {id:31,title:"Barbie",genre:"Comedy",year:2023,rating:4.3,votes:42000,emoji:"👗",desc:"Barbie leaves her perfect pink world and discovers what it's really like to be human. Colourful, funny, and surprisingly deep!",tags:["Fun","Meta","Colorful","Feminist"]},
+  {id:32,title:"Poor Things",genre:"Comedy",year:2023,rating:4.45,votes:22000,emoji:"⚡",desc:"A woman brought back to life by a mad scientist explores the world with fresh eyes and no rules. Weird and wonderful!",tags:["Surreal","Funny","Strange","Oscar"]},
+  {id:33,title:"The Favourite",genre:"Comedy",year:2018,rating:4.35,votes:19000,emoji:"🦢",desc:"Two cousins compete viciously for the friendship of a sick queen in 18th century England. Wickedly funny and sharp!",tags:["Period","Power","Dark Comedy","Queen"]},
+  {id:34,title:"Catch Me If You Can",genre:"Comedy",year:2002,rating:4.45,votes:30000,emoji:"✈️",desc:"A teenage con-artist tricks banks, airlines, and doctors across the world — while an FBI agent chases him everywhere!",tags:["True Story","Clever","Fun","Spielberg"]},
+  {id:35,title:"Superbad",genre:"Comedy",year:2007,rating:4.2,votes:25000,emoji:"😂",desc:"Two best friends try to go to one legendary party before high school ends. Hilarious from start to finish!",tags:["Friendship","Funny","Teen","Classic"]},
+
+  // THRILLER
+  {id:36,title:"Pulp Fiction",genre:"Thriller",year:1994,rating:4.8,votes:43000,emoji:"💼",desc:"Several wild stories about gangsters, hitmen, and strange situations all weave together in one unforgettable movie!",tags:["Tarantino","Nonlinear","Cool","Crime"]},
+  {id:37,title:"Goodfellas",genre:"Thriller",year:1990,rating:4.78,votes:39000,emoji:"🔫",desc:"A boy grows up to become a powerful mob gangster — and lives a life of crime, luxury, and danger. Scorsese's masterpiece!",tags:["Mafia","Crime","Scorsese","Classic"]},
+  {id:38,title:"Prisoners",genre:"Thriller",year:2013,rating:4.6,votes:30000,emoji:"🔦",desc:"When two little girls go missing, a desperate father decides to take matters into his own hands while a detective races to solve it.",tags:["Mystery","Intense","Dark","Suspense"]},
+  {id:39,title:"Sicario",genre:"Thriller",year:2015,rating:4.5,votes:27000,emoji:"🌵",desc:"An idealistic FBI agent joins a secret operation to take down a dangerous drug cartel near the Mexico border.",tags:["Cartel","Intense","Dark","Villeneuve"]},
+  {id:40,title:"No Country for Old Men",genre:"Thriller",year:2007,rating:4.65,votes:32000,emoji:"🎯",desc:"A hunter finds a bag of money and suddenly a terrifying killer is hunting him across Texas. Chilling and brilliantly made!",tags:["Coen Brothers","Menacing","Western","Tense"]},
+  {id:41,title:"Joker",genre:"Thriller",year:2019,rating:4.55,votes:41000,emoji:"🃏",desc:"A failed comedian in a dark city slowly loses his mind and becomes the most iconic villain ever. Haunting and unforgettable.",tags:["Dark","Origin Story","Psychological","Joaquin"]},
+  {id:42,title:"Gone Girl",genre:"Thriller",year:2014,rating:4.45,votes:29000,emoji:"💀",desc:"A man's wife goes missing on their anniversary — but the more the police dig, the stranger everything gets!",tags:["Mystery","Twist","Suspense","Fincher"]},
+  {id:43,title:"Se7en",genre:"Thriller",year:1995,rating:4.6,votes:35000,emoji:"🗝️",desc:"Two detectives hunt a serial killer who plans his crimes around the seven deadly sins. Dark, gripping, and iconic.",tags:["Crime","Dark","Fincher","Iconic"]},
+
+  // ANIMATION
+  {id:44,title:"Spirited Away",genre:"Animation",year:2001,rating:4.85,votes:35000,emoji:"🌊",desc:"A 10-year-old girl gets lost in a magical spirit world and must work in a giant bathhouse to save her parents. Pure magic!",tags:["Studio Ghibli","Fantasy","Japan","Magical"]},
+  {id:45,title:"Coco",genre:"Animation",year:2017,rating:4.65,votes:29000,emoji:"💀",desc:"A boy who loves music travels to the colourful Land of the Dead to find his great-great-grandfather. Beautiful and emotional!",tags:["Pixar","Family","Music","Mexico"]},
+  {id:46,title:"Soul",genre:"Animation",year:2020,rating:4.55,votes:31000,emoji:"🎹",desc:"A jazz musician has an accident and his soul goes to a magical place where all personalities are born. Deep and beautiful!",tags:["Pixar","Music","Life","Deep"]},
+  {id:47,title:"Klaus",genre:"Animation",year:2019,rating:4.5,votes:20000,emoji:"🎁",desc:"A lazy postman gets stuck in a frozen town and accidentally starts the legend of Santa Claus. Heartwarming and gorgeous!",tags:["Christmas","Netflix","Heartwarming","Cozy"]},
+  {id:48,title:"The Lion King",genre:"Animation",year:1994,rating:4.7,votes:40000,emoji:"🦁",desc:"A lion cub's uncle murders the king, and young Simba must grow up and return to take his rightful place. A timeless classic!",tags:["Disney","Classic","Emotional","Animals"]},
+  {id:49,title:"WALL·E",genre:"Animation",year:2008,rating:4.7,votes:33000,emoji:"🤖",desc:"A little robot left alone on a trash-covered Earth falls in love with a sleek new robot sent from space. Adorable and powerful!",tags:["Pixar","Love","Space","Environment"]},
+  {id:50,title:"Up",genre:"Animation",year:2009,rating:4.75,votes:36000,emoji:"🎈",desc:"An old man ties thousands of balloons to his house and flies to South America — with a small boy scout accidentally along for the ride!",tags:["Pixar","Adventure","Emotional","Friendship"]},
+  {id:51,title:"Toy Story",genre:"Animation",year:1995,rating:4.65,votes:37000,emoji:"🤠",desc:"What if toys came to life when you left the room? Woody the cowboy and new toy Buzz Lightyear must learn to be friends!",tags:["Pixar","Classic","Friendship","Magic"]},
+
+  // HORROR
+  {id:52,title:"Get Out",genre:"Horror",year:2017,rating:4.5,votes:27000,emoji:"👁️",desc:"A man visits his girlfriend's family home and slowly realises something deeply wrong and frightening is going on.",tags:["Social Horror","Twist","Jordan Peele","Suspense"]},
+  {id:53,title:"Hereditary",genre:"Horror",year:2018,rating:4.35,votes:24000,emoji:"🪆",desc:"After a grandmother dies, a family is haunted by terrifying secrets she kept hidden. One of the scariest films ever made!",tags:["A24","Family","Scary","Dark"]},
+  {id:54,title:"Midsommar",genre:"Horror",year:2019,rating:4.2,votes:21000,emoji:"🌸",desc:"A group of friends travel to a sunny Swedish summer festival that turns out to be a terrifying nightmare — in broad daylight!",tags:["Folk Horror","Daylight","Disturbing","Sweden"]},
+  {id:55,title:"A Quiet Place",genre:"Horror",year:2018,rating:4.4,votes:30000,emoji:"🤫",desc:"A family must live in complete silence because deadly monsters hunt by sound. Every tiny noise could mean the end!",tags:["Tense","Family","Monsters","Clever"]},
+  {id:56,title:"The Conjuring",genre:"Horror",year:2013,rating:4.3,votes:26000,emoji:"👻",desc:"True story! Ghost-hunters investigate a terrifying haunting in a family farmhouse. Classic scary fun!",tags:["Haunted","True Story","Ghosts","Classic"]},
+
+  // ROMANCE
+  {id:57,title:"La La Land",genre:"Romance",year:2016,rating:4.4,votes:32000,emoji:"🎵",desc:"A jazz musician and an actress fall in love in sunny Los Angeles while chasing their impossible dreams. Magical musical romance!",tags:["Musical","Bittersweet","Dreams","Beautiful"]},
+  {id:58,title:"The Shape of Water",genre:"Romance",year:2017,rating:4.3,votes:21000,emoji:"🐟",desc:"A mute woman working in a secret lab falls in love with a mysterious amphibious creature. Strange, beautiful, and touching!",tags:["Del Toro","Fantasy","Unique","Oscar"]},
+  {id:59,title:"About Time",genre:"Romance",year:2013,rating:4.4,votes:22000,emoji:"⏰",desc:"A man discovers he can travel back in time. He uses it to find love — but learns that the best moments are the ones you already have!",tags:["Time Travel","Love","Sweet","British"]},
+  {id:60,title:"Pride & Prejudice",genre:"Romance",year:2005,rating:4.5,votes:25000,emoji:"🌹",desc:"A witty young woman and a proud wealthy man annoy each other at every turn — until they realise they might be perfect for each other!",tags:["Period Drama","Classic","British","Love"]},
+  {id:61,title:"Titanic",genre:"Romance",year:1997,rating:4.5,votes:47000,emoji:"🚢",desc:"A rich girl and a poor artist fall deeply in love on the world's most famous ship — before it hits an iceberg. Iconic and emotional!",tags:["Classic","Epic","Historical","Emotional"]},
+
+  // ADVENTURE
+  {id:62,title:"Jurassic Park",genre:"Adventure",year:1993,rating:4.6,votes:40000,emoji:"🦕",desc:"Scientists bring dinosaurs back to life in a theme park — and then everything goes very, very wrong. A classic adventure!",tags:["Dinosaurs","Classic","Thrilling","Spielberg"]},
+  {id:63,title:"The Lord of the Rings: Fellowship of the Ring",genre:"Adventure",year:2001,rating:4.8,votes:46000,emoji:"💍",desc:"A hobbit and his brave friends begin a dangerous journey to destroy a powerful magic ring that could end the world!",tags:["Epic","Fantasy","Magic","Peter Jackson"]},
+  {id:64,title:"Raiders of the Lost Ark",genre:"Adventure",year:1981,rating:4.7,votes:38000,emoji:"🪖",desc:"The world's coolest archaeologist Indiana Jones races against Nazis to find a legendary ancient treasure!",tags:["Indiana Jones","Classic","Action","Spielberg"]},
+  {id:65,title:"The Princess Bride",genre:"Adventure",year:1987,rating:4.6,votes:24000,emoji:"⚔️",desc:"A fairy tale about a farm boy who becomes a pirate, a six-fingered villain, a princess, and the most perfect sword fight ever!",tags:["Classic","Fairy Tale","Funny","Romantic"]},
+  {id:66,title:"Avatar",genre:"Adventure",year:2009,rating:4.3,votes:45000,emoji:"🌳",desc:"A paralysed soldier travels to a beautiful alien moon and must choose between his mission and his new home.",tags:["Visual","Alien World","Epic","Cameron"]},
+  {id:67,title:"How to Train Your Dragon",genre:"Adventure",year:2010,rating:4.7,votes:34000,emoji:"🐉",desc:"A Viking boy befriends a rare dragon instead of killing it, and together they change their world forever. Gorgeous and heartwarming!",tags:["Dragons","Friendship","DreamWorks","Family"]},
+
+  // MYSTERY
+  {id:68,title:"The Prestige",genre:"Mystery",year:2006,rating:4.7,votes:36000,emoji:"🎩",desc:"Two rival magicians in Victorian London obsessively try to one-up each other — but their rivalry leads to deadly consequences!",tags:["Nolan","Twist","Magic","Mind-bending"]},
+  {id:69,title:"Memento",genre:"Mystery",year:2000,rating:4.65,votes:31000,emoji:"📸",desc:"A man with no short-term memory tries to solve his wife's murder using tattoos and polaroid photos as clues. Watch it twice!",tags:["Nolan","Mind-bending","Unique","Puzzle"]},
+  {id:70,title:"Rear Window",genre:"Mystery",year:1954,rating:4.6,votes:22000,emoji:"🪟",desc:"A man with a broken leg watches his neighbours through binoculars and becomes convinced he witnessed a murder!",tags:["Hitchcock","Classic","Suspense","Clever"]},
+  {id:71,title:"Sherlock Holmes",genre:"Mystery",year:2009,rating:4.3,votes:28000,emoji:"🔍",desc:"The world's greatest detective and his friend Dr. Watson tackle a mysterious case involving dark magic in London!",tags:["Clever","Action","Victorian","Fun"]},
+  {id:72,title:"Zodiac",genre:"Mystery",year:2007,rating:4.4,votes:24000,emoji:"♐",desc:"Journalists and detectives hunt one of America's most famous unsolved serial killers for years. Gripping true story!",tags:["True Crime","Fincher","Investigative","Tense"]},
+  {id:73,title:"The Sixth Sense",genre:"Mystery",year:1999,rating:4.6,votes:35000,emoji:"👦",desc:"A troubled boy tells his therapist 'I see dead people' — and the twist ending will blow your mind completely!",tags:["Twist","Ghost","Classic","Shocking"]},
+  {id:74,title:"Knives Out 2: Glass Onion",genre:"Mystery",year:2022,rating:4.3,votes:27000,emoji:"🧩",desc:"Detective Benoit Blanc investigates a murder mystery on a billionaire's private island. Super fun sequel!",tags:["Whodunit","Fun","Smart","Netflix"]},
+  {id:75,title:"Clue",genre:"Mystery",year:1985,rating:4.2,votes:15000,emoji:"🕯️",desc:"Six strangers are invited to a spooky mansion — and one of them is a murderer! A hilariously fun classic whodunit.",tags:["Classic","Funny","Board Game","Campy"]},
+];
+
+const GENRES = ["All","Action","Drama","Sci-Fi","Comedy","Thriller","Animation","Horror","Romance","Adventure","Mystery"];
+const GENRE_COLORS = {
+  "Action":"linear-gradient(135deg,#3d1500,#5c2a00)",
+  "Drama":"linear-gradient(135deg,#0a001a,#1a0035)",
+  "Sci-Fi":"linear-gradient(135deg,#00111a,#002040)",
+  "Comedy":"linear-gradient(135deg,#0d1a00,#1a3000)",
+  "Thriller":"linear-gradient(135deg,#1a0000,#3a0000)",
+  "Animation":"linear-gradient(135deg,#001520,#003030)",
+  "Horror":"linear-gradient(135deg,#0d0010,#1a001a)",
+  "Romance":"linear-gradient(135deg,#1a0010,#3a0020)",
+  "Adventure":"linear-gradient(135deg,#001a10,#003020)",
+  "Mystery":"linear-gradient(135deg,#0a0a00,#1a1a00)",
+};
+
+let activeGenre = "All";
+let currentSort = "score";
+let results = [];
+
+// ── BUILD GENRE PILLS ──
+function buildPills() {
+  const c = document.getElementById("genrePills");
+  GENRES.forEach(g => {
+    const p = document.createElement("button");
+    p.className = "pill" + (g === "All" ? " active" : "");
+    p.textContent = g;
+    p.onclick = () => {
+      document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      activeGenre = g;
+    };
+    c.appendChild(p);
+  });
+}
+buildPills();
+
+// ── RATING SLIDER ──
+document.getElementById("minRating").addEventListener("input", function() {
+  const v = parseFloat(this.value);
+  const stars = "⭐".repeat(Math.round(v));
+  document.getElementById("ratingDisplay").textContent = stars + " " + v + "+";
+});
+
+// ── BAYESIAN SCORE (IMDb formula) ──
+function bayesian(m) {
+  const C = 4.0, mVotes = 1000;
+  return ((m.votes/(m.votes+mVotes)) * m.rating) + ((mVotes/(m.votes+mVotes)) * C);
+}
+
+// ── FIND MOVIES ──
+function findMovies() {
+  const minR = parseFloat(document.getElementById("minRating").value);
+  const minV = parseInt(document.getElementById("minVotes").value);
+  const dec  = document.getElementById("decade").value;
+
+  results = MOVIES.filter(m => {
+    if (activeGenre !== "All" && m.genre !== activeGenre) return false;
+    if (m.rating < minR) return false;
+    if (m.votes < minV) return false;
+    if (dec !== "all" && Math.floor(m.year/10)*10 !== parseInt(dec)) return false;
+    return true;
+  });
+
+  results.forEach(m => m._score = bayesian(m));
+  sortAndRender();
+  updateStats();
+}
+
+function sortAndRender() {
+  if (currentSort === "score")  results.sort((a,b)=>b._score-a._score);
+  if (currentSort === "rating") results.sort((a,b)=>b.rating-a.rating);
+  if (currentSort === "votes")  results.sort((a,b)=>b.votes-a.votes);
+  if (currentSort === "year")   results.sort((a,b)=>b.year-a.year);
+  render();
+}
+
+function doSort(key, btn) {
+  currentSort = key;
+  document.querySelectorAll(".sort-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  sortAndRender();
+}
+
+function updateStats() {
+  const sb = document.getElementById("statsBar");
+  const rt = document.getElementById("resultsTop");
+  const empty = document.getElementById("empty");
+
+  if (results.length === 0) {
+    sb.classList.remove("show"); rt.classList.remove("show");
+    empty.classList.add("show");
+    return;
+  }
+  empty.classList.remove("show");
+  sb.classList.add("show"); rt.classList.add("show");
+
+  document.getElementById("sCount").textContent = results.length;
+  document.getElementById("sRating").textContent = (results.reduce((s,m)=>s+m.rating,0)/results.length).toFixed(1);
+  const tv = results.reduce((s,m)=>s+m.votes,0);
+  document.getElementById("sVotes").textContent = tv>=1000?(tv/1000).toFixed(0)+"K":tv;
+  document.getElementById("sTop").textContent = Math.max(...results.map(m=>m._score)).toFixed(2);
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+  if (results.length === 0) { grid.innerHTML = ""; return; }
+
+  const maxS = Math.max(...results.map(m=>m._score));
+  const minS = Math.min(...results.map(m=>m._score));
+
+  grid.innerHTML = results.map((m,i) => {
+    const pct = maxS===minS ? 100 : Math.round(((m._score-minS)/(maxS-minS))*100);
+    const bg = GENRE_COLORS[m.genre] || "linear-gradient(135deg,#111,#222)";
+    const delay = Math.min(i*0.04, 0.6);
+    const fullStars = Math.floor(m.rating);
+    const half = m.rating%1 >= 0.5 ? "½":"";
+    const emptyStars = 5 - fullStars - (half?1:0);
+    const starStr = "★".repeat(fullStars) + half + "☆".repeat(emptyStars);
+    return `<div class="movie-card" style="animation-delay:${delay}s" onclick="openModal(${m.id})">
+      <div class="card-poster" style="background:${bg}">
+        <span>${m.emoji}</span>
+        <div class="rank-badge">#${i+1}</div>
+        <div class="score-badge">${m._score.toFixed(2)}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${m.title}</div>
+        <div class="card-meta-row">
+          <span class="genre-tag">${m.genre}</span>
+          <span class="year-tag">${m.year}</span>
+        </div>
+        <div class="stars-row">
+          <span class="stars">${starStr}</span>
+          <span class="votes-count">${(m.votes/1000).toFixed(1)}K votes</span>
+        </div>
+        <div class="match-wrap">
+          <div class="match-label-row"><span>Match</span><span class="match-pct">${pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const m = results.find(x=>x.id===id);
+  if(!m) return;
+  document.getElementById("mEmoji").textContent = m.emoji;
+  document.getElementById("mTitle").textContent = m.title;
+  document.getElementById("mMeta").textContent = m.genre + "  ·  " + m.year;
+  document.getElementById("mDesc").textContent = m.desc;
+  document.getElementById("mRating").textContent = m.rating + " / 5";
+  document.getElementById("mVotes").textContent = (m.votes/1000).toFixed(1)+"K";
+  document.getElementById("mYear").textContent = m.year;
+  document.getElementById("mScore").textContent = m._score.toFixed(3);
+  document.getElementById("mTags").innerHTML = m.tags.map(t=>`<span class="modal-tag">${t}</span>`).join("");
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal() { document.getElementById("modal").classList.remove("open"); }
+function handleModalClick(e) { if(e.target===document.getElementById("modal")) closeModal(); }
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+function resetAll() {
+  activeGenre = "All";
+  document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+  document.querySelector(".pill").classList.add("active");
+  document.getElementById("minRating").value = 3.5;
+  document.getElementById("ratingDisplay").textContent = "⭐⭐⭐⭐ 3.5+";
+  document.getElementById("minVotes").value = 1000;
+  document.getElementById("decade").value = "all";
+  document.getElementById("grid").innerHTML = "";
+  document.getElementById("statsBar").classList.remove("show");
+  document.getElementById("resultsTop").classList.remove("show");
+  document.getElementById("empty").classList.remove("show");
+  results = [];
+}
+
+// Auto-run on load
+findMovies();
+</script>
+</body>
+</html>
